@@ -1,0 +1,22 @@
+# OS
+Thumbs.db
+Desktop.ini
+
+# Logs
+*.log
+*.tmp
+
+# PowerShell
+*.ps1xml
+
+# Tauri / Rust build outputs
+desktop/src-tauri/target/
+desktop/src-tauri/.cargo/
+dist/
+
+# Node (if developers add a frontend toolchain later)
+node_modules/
+
+# IDE
+.vscode/
+.idea/

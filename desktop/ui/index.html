@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TS Transfer</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="container">
+      <section class="card">
+        <h1>TS Transfer</h1>
+        <p class="subtitle">Reliable file transfer over Tailscale Taildrop</p>
+
+        <label class="label" for="filePath">File path</label>
+        <div class="row">
+          <input id="filePath" class="input" type="text" placeholder="Example: E:\app.apk" />
+          <button id="pickFileBtn" class="btn secondary" type="button">Choose File</button>
+        </div>
+
+        <label class="label" for="target">Target device</label>
+        <input id="target" class="input" type="text" value="100.90.178.75" />
+
+        <div class="actions">
+          <button id="sendBtn" class="btn primary" type="button">Start Transfer</button>
+        </div>
+
+        <div class="status-wrap">
+          <div id="statusBadge" class="status idle">Idle</div>
+          <pre id="log" class="log"></pre>
+        </div>
+      </section>
+    </main>
+
+    <script src="./main.js"></script>
+  </body>
+</html>
