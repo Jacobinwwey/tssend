@@ -18,7 +18,7 @@ tssend.ps1 -FilePath <string> [-Target <string>] [-RetryCount <int>] [-RetryDela
 #### 1.2 Parameters
 
 1. `FilePath` (required): absolute or relative path to local file.
-2. `Target` (optional): Tailscale IP/hostname, default `100.90.178.75`.
+2. `Target` (optional): Tailscale IP/hostname, default value is environment-specific in your local deployment.
 3. `RetryCount` (optional): send retry attempts, default `3`, minimum `1`.
 4. `RetryDelaySeconds` (optional): backoff delay between retries, default `2`.
 5. `SkipHash` (optional switch): skip SHA-256 creation and sidecar upload.
@@ -107,7 +107,7 @@ tssend.ps1 -FilePath <string> [-Target <string>] [-RetryCount <int>] [-RetryDela
 #### 1.2 参数说明
 
 1. `FilePath`（必填）：本地文件路径（绝对或相对）。
-2. `Target`（可选）：Tailscale IP/主机名，默认 `100.90.178.75`。
+2. `Target`（可选）：Tailscale IP/主机名，默认值由本地部署环境决定。
 3. `RetryCount`（可选）：重试次数，默认 `3`，最小 `1`。
 4. `RetryDelaySeconds`（可选）：重试间隔秒数，默认 `2`。
 5. `SkipHash`（可选开关）：跳过 SHA-256 生成与侧车上传。
@@ -180,4 +180,3 @@ window.__TAURI__.core.invoke("send_file", { filePath, target });
 4. 哈希侧车错误：哈希计算或写入失败。
 
 所有错误均以明确文本返回，并在 CLI/GUI 中展示。
-

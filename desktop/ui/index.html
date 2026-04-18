@@ -9,20 +9,34 @@
   <body>
     <main class="container">
       <section class="card">
-        <h1>TS Transfer</h1>
-        <p class="subtitle">Reliable file transfer over Tailscale Taildrop</p>
-
-        <label class="label" for="filePath">File path</label>
-        <div class="row">
-          <input id="filePath" class="input" type="text" placeholder="Example: E:\app.apk" />
-          <button id="pickFileBtn" class="btn secondary" type="button">Choose File</button>
+        <div class="header-row">
+          <div>
+            <h1 data-i18n="appTitle">TS Transfer</h1>
+            <p class="subtitle" data-i18n="subtitle">Reliable file transfer over Tailscale Taildrop</p>
+          </div>
+          <div class="lang-switch" role="group" aria-label="Language">
+            <button id="langEnBtn" class="btn secondary lang-btn active" type="button">EN</button>
+            <button id="langZhBtn" class="btn secondary lang-btn" type="button">中文</button>
+          </div>
         </div>
 
-        <label class="label" for="target">Target device</label>
+        <label class="label" for="filePath" data-i18n="filePathLabel">File path</label>
+        <div class="row">
+          <input
+            id="filePath"
+            class="input"
+            type="text"
+            placeholder="Example: E:\app.apk"
+            data-i18n-placeholder="filePathPlaceholder"
+          />
+          <button id="pickFileBtn" class="btn secondary" type="button" data-i18n="chooseFileBtn">Choose File</button>
+        </div>
+
+        <label class="label" for="target" data-i18n="targetLabel">Target device</label>
         <input id="target" class="input" type="text" value="100.90.178.75" />
 
         <div class="actions">
-          <button id="sendBtn" class="btn primary" type="button">Start Transfer</button>
+          <button id="sendBtn" class="btn primary" type="button" data-i18n="startTransferBtn">Start Transfer</button>
         </div>
 
         <div class="status-wrap">

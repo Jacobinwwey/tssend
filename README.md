@@ -1,7 +1,20 @@
 # tssend
 
-Last Updated: 2026-04-17 21:40 (UTC+8)  
+Last Updated: 2026-04-17 22:28 (UTC+8)  
 Version: v0.1.0
+
+| Language Navigation | Link |
+| --- | --- |
+| English | [Go to English](#english) |
+| 中文 | [跳转到中文](#中文) |
+
+| Document Navigation | Link |
+| --- | --- |
+| README | [README.md](./README.md) |
+| Interface Specification | [Interface Document.md](./Interface%20Document.md) |
+| Roadmap / TODO | [TODO.md](./TODO.md) |
+| Changelog | [CHANGELOG.md](./CHANGELOG.md) |
+| Release Notes v0.1.0 | [docs/releases/v0.1.0.md](./docs/releases/v0.1.0.md) |
 
 ---
 
@@ -29,6 +42,7 @@ When SSH port `22` is closed or unstable, classic `scp/rsync` pipelines fail.
 3. SHA-256 generation and `.sha256` sidecar upload.
 4. Clear timestamped logs and transfer speed summary.
 5. GUI and CLI share the same transfer logic and output model.
+6. GUI i18n support (English/Chinese) with auto-detection and manual switch.
 
 ### Repository Layout
 
@@ -71,19 +85,19 @@ tssend -?
 Default target:
 
 ```powershell
-tssend "E:\your-file.apk"
+tssend "<file-path>"
 ```
 
 Custom target:
 
 ```powershell
-tssend "E:\your-file.apk" "100.90.178.75"
+tssend "<file-path>" "<tailscale-target>"
 ```
 
 With custom retry policy:
 
 ```powershell
-tssend "E:\your-file.apk" "100.90.178.75" -RetryCount 5 -RetryDelaySeconds 3
+tssend "<file-path>" "<tailscale-target>" -RetryCount 5 -RetryDelaySeconds 3
 ```
 
 #### 4. Verify integrity on receiver
@@ -190,6 +204,7 @@ MIT (`LICENSE` included in repository root).
 3. 自动生成 SHA-256 并上传 `.sha256` 侧车文件。
 4. 带时间戳的清晰日志与平均速率统计。
 5. GUI 与 CLI 复用同一套传输语义，行为一致。
+6. GUI 支持中英 i18n（自动识别 + 手动切换）。
 
 ### 仓库结构
 
@@ -232,19 +247,19 @@ tssend -?
 使用默认目标：
 
 ```powershell
-tssend "E:\your-file.apk"
+tssend "<file-path>"
 ```
 
 指定目标：
 
 ```powershell
-tssend "E:\your-file.apk" "100.90.178.75"
+tssend "<file-path>" "<tailscale-target>"
 ```
 
 自定义重试策略：
 
 ```powershell
-tssend "E:\your-file.apk" "100.90.178.75" -RetryCount 5 -RetryDelaySeconds 3
+tssend "<file-path>" "<tailscale-target>" -RetryCount 5 -RetryDelaySeconds 3
 ```
 
 #### 4. 在接收端做完整性验证

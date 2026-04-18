@@ -28,7 +28,7 @@ All notable changes to this project are documented in this file.
 
 ### Verified
 
-1. CLI transfer smoke-tested against Tailscale target `100.90.178.75`.
+1. CLI transfer smoke-tested against a private Tailscale target (redacted in public docs).
 2. Tauri desktop build produced installer artifacts (`.msi` and `.exe` setup).
 3. Release assets include portable zip and `SHA256SUMS.txt`.
 
@@ -55,6 +55,6 @@ All notable changes to this project are documented in this file.
 
 ### 已验证
 
-1. CLI 已对 `100.90.178.75` 进行实机 smoke 测试并通过。
+1. CLI 已对私有 Tailscale 目标进行实机 smoke 测试并通过（公开文档已脱敏）。
 2. Tauri 已成功构建安装产物（`.msi` 与安装器 `.exe`）。
 3. Release 产物已包含 portable zip 与 `SHA256SUMS.txt`。
