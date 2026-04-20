@@ -28,15 +28,53 @@
             type="text"
             placeholder="Example: E:\app.apk"
             data-i18n-placeholder="filePathPlaceholder"
+            list="recentFileOptions"
           />
           <button id="pickFileBtn" class="btn secondary" type="button" data-i18n="chooseFileBtn">Choose File</button>
         </div>
+        <datalist id="recentFileOptions"></datalist>
+        <div class="recent-wrap">
+          <div class="recent-head">
+            <span class="recent-title" data-i18n="recentFilesTitle">Recent files</span>
+            <button id="clearRecentFilesBtn" class="btn tiny secondary" type="button" data-i18n="clearBtn">Clear</button>
+          </div>
+          <div id="recentFilesList" class="chip-list"></div>
+        </div>
 
         <label class="label" for="target" data-i18n="targetLabel">Target device</label>
-        <input id="target" class="input" type="text" value="100.90.178.75" />
+        <input
+          id="target"
+          class="input"
+          type="text"
+          value=""
+          data-i18n-placeholder="targetPlaceholder"
+          list="recentTargetOptions"
+        />
+        <datalist id="recentTargetOptions"></datalist>
+        <div class="recent-wrap">
+          <div class="recent-head">
+            <span class="recent-title" data-i18n="recentTargetsTitle">Recent targets</span>
+            <button id="clearRecentTargetsBtn" class="btn tiny secondary" type="button" data-i18n="clearBtn">Clear</button>
+          </div>
+          <div id="recentTargetsList" class="chip-list"></div>
+        </div>
+
+        <div class="queue-config">
+          <label class="label" for="retryCountInput" data-i18n="retryLabel">Auto retry count</label>
+          <input id="retryCountInput" class="input small-input" type="number" min="0" max="10" value="2" />
+        </div>
 
         <div class="actions">
           <button id="sendBtn" class="btn primary" type="button" data-i18n="startTransferBtn">Start Transfer</button>
+          <button id="queueAddBtn" class="btn secondary" type="button" data-i18n="addToQueueBtn">Add To Queue</button>
+          <button id="queueRunBtn" class="btn secondary" type="button" data-i18n="runQueueBtn">Run Queue</button>
+          <button id="queueClearBtn" class="btn secondary" type="button" data-i18n="clearQueueBtn">Clear Queue</button>
+        </div>
+
+        <div class="queue-wrap">
+          <div class="queue-title" data-i18n="queueTitle">Batch queue</div>
+          <div id="queueEmptyHint" class="queue-empty" data-i18n="queueEmpty">No queued items yet.</div>
+          <div id="queueList" class="queue-list"></div>
         </div>
 
         <div class="status-wrap">

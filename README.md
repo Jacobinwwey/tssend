@@ -1,6 +1,6 @@
 # tssend
 
-Last Updated: 2026-04-17 22:28 (UTC+8)  
+Last Updated: 2026-04-20 10:12 (UTC+8)  
 Version: v0.1.0
 
 | Language Navigation | Link |
@@ -43,6 +43,8 @@ When SSH port `22` is closed or unstable, classic `scp/rsync` pipelines fail.
 4. Clear timestamped logs and transfer speed summary.
 5. GUI and CLI share the same transfer logic and output model.
 6. GUI i18n support (English/Chinese) with auto-detection and manual switch.
+7. GUI recent history for files and targets.
+8. GUI batch queue with automatic retry on failure.
 
 ### Repository Layout
 
@@ -80,6 +82,12 @@ Open a new shell, then verify:
 tssend -?
 ```
 
+The installer also registers:
+
+```powershell
+tssend-gui
+```
+
 #### 3. Send a file
 
 Default target:
@@ -114,6 +122,7 @@ Match this hash with the uploaded `.sha256` file.
 2. Open **TS Transfer**.
 3. Choose file, enter target IP/hostname, click **Start Transfer**.
 4. Check transfer logs and SHA-256 output in the app.
+5. Use queue controls for batch transfer and automatic retry.
 
 ### Releases
 
@@ -205,6 +214,8 @@ MIT (`LICENSE` included in repository root).
 4. 带时间戳的清晰日志与平均速率统计。
 5. GUI 与 CLI 复用同一套传输语义，行为一致。
 6. GUI 支持中英 i18n（自动识别 + 手动切换）。
+7. GUI 支持最近文件/最近目标记录。
+8. GUI 支持批量队列与失败自动重试。
 
 ### 仓库结构
 
@@ -242,6 +253,12 @@ powershell -ExecutionPolicy Bypass -File .\scripts\install-tssend-alias.ps1
 tssend -?
 ```
 
+安装脚本还会注册：
+
+```powershell
+tssend-gui
+```
+
 #### 3. 发送文件
 
 使用默认目标：
@@ -276,6 +293,7 @@ certutil -hashfile .\your-file.apk SHA256
 2. 打开 **TS Transfer**。
 3. 选择文件、填写目标 IP/主机名、点击 **Start Transfer**。
 4. 在日志区查看发送结果和 SHA-256。
+5. 使用队列控制实现批量传输和失败自动重试。
 
 ### Releases 说明
 

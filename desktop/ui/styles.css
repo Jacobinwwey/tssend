@@ -90,6 +90,9 @@ h1 {
 
 .actions {
   margin-top: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
 }
 
 .btn {
@@ -99,6 +102,13 @@ h1 {
   cursor: pointer;
   font-size: 14px;
   font-weight: 600;
+}
+
+.btn.tiny {
+  padding: 4px 8px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 500;
 }
 
 .btn:disabled {
@@ -136,6 +146,136 @@ h1 {
 .lang-btn.active {
   background: var(--primary);
   color: #fff;
+}
+
+.recent-wrap {
+  margin-top: 8px;
+}
+
+.recent-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.recent-title {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.chip-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.chip {
+  border: 1px solid var(--line);
+  background: #f8fafc;
+  color: #334155;
+  border-radius: 999px;
+  font-size: 12px;
+  padding: 4px 10px;
+  cursor: pointer;
+  max-width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.chip.empty {
+  cursor: default;
+  color: #6b7280;
+  background: #f1f5f9;
+}
+
+.queue-config {
+  margin-top: 12px;
+}
+
+.small-input {
+  max-width: 160px;
+}
+
+.queue-wrap {
+  margin-top: 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 12px;
+  background: #fafcff;
+}
+
+.queue-title {
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+
+.queue-empty {
+  font-size: 12px;
+  color: #6b7280;
+}
+
+.queue-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.queue-item {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 10px;
+  background: #ffffff;
+}
+
+.queue-item.running {
+  border-color: #fdba74;
+  background: #fff7ed;
+}
+
+.queue-item.success {
+  border-color: #86efac;
+  background: #f0fdf4;
+}
+
+.queue-item.failed {
+  border-color: #fca5a5;
+  background: #fef2f2;
+}
+
+.queue-item.retrying {
+  border-color: #fcd34d;
+  background: #fffbeb;
+}
+
+.queue-item-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.queue-item-name {
+  font-size: 13px;
+  font-weight: 600;
+  color: #1f2937;
+}
+
+.queue-item-meta {
+  margin-top: 6px;
+  font-size: 12px;
+  color: #4b5563;
+  word-break: break-all;
+}
+
+.queue-item-error {
+  margin-top: 6px;
+  font-size: 12px;
+  color: #b91c1c;
+  word-break: break-all;
 }
 
 .status-wrap {
@@ -194,6 +334,10 @@ h1 {
 
   .row {
     grid-template-columns: 1fr;
+  }
+
+  .actions .btn {
+    flex: 1 1 calc(50% - 10px);
   }
 
   .lang-switch {

@@ -1,6 +1,6 @@
 # Interface Document
 
-Last Updated: 2026-04-17 21:42 (UTC+8)  
+Last Updated: 2026-04-20 10:12 (UTC+8)  
 Version: v0.1.0
 
 ---
@@ -56,6 +56,11 @@ Installer uses marker block replacement:
 
 Repeated execution updates existing block instead of duplicating it.
 
+#### 2.3 Installed Aliases
+
+1. `tssend` -> invokes `scripts/tssend.ps1`
+2. `tssend-gui` -> invokes `scripts/tssend-gui.ps1`
+
 ### 3. Tauri Command Interface (`desktop/src-tauri/src/lib.rs`)
 
 #### 3.1 Commands
@@ -82,6 +87,13 @@ Frontend invokes commands through:
 ```javascript
 window.__TAURI__.core.invoke("send_file", { filePath, target });
 ```
+
+#### 3.4 Frontend Runtime Features (`desktop/ui/main.js`)
+
+1. English/Chinese i18n with auto-detection and manual toggle.
+2. Recent file and target history (localStorage-backed).
+3. Batch queue execution with sequential processing.
+4. Automatic retry on transfer failures (user-configurable retry count).
 
 ### 4. Error Model
 
@@ -145,6 +157,11 @@ tssend.ps1 -FilePath <string> [-Target <string>] [-RetryCount <int>] [-RetryDela
 
 重复执行会覆盖旧块，不会重复追加。
 
+#### 2.3 安装的别名
+
+1. `tssend` -> 调用 `scripts/tssend.ps1`
+2. `tssend-gui` -> 调用 `scripts/tssend-gui.ps1`
+
 ### 3. Tauri 命令接口（`desktop/src-tauri/src/lib.rs`）
 
 #### 3.1 命令列表
@@ -171,6 +188,13 @@ tssend.ps1 -FilePath <string> [-Target <string>] [-RetryCount <int>] [-RetryDela
 ```javascript
 window.__TAURI__.core.invoke("send_file", { filePath, target });
 ```
+
+#### 3.4 前端运行时能力（`desktop/ui/main.js`）
+
+1. 支持中英 i18n（自动识别 + 手动切换）。
+2. 支持最近文件与最近目标记录（基于 localStorage）。
+3. 支持批量队列串行执行。
+4. 支持失败自动重试（可配置重试次数）。
 
 ### 4. 错误模型
 

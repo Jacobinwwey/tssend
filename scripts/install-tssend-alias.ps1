@@ -1,9 +1,16 @@
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 
-$scriptPath = "E:\code\tools\tssend.ps1"
-if (-not (Test-Path -LiteralPath $scriptPath)) {
-    throw "Required script missing: $scriptPath"
+$scriptDir = Split-Path -Parent $MyInvocation.MyCommand.Path
+$cliScriptPath = Join-Path -Path $scriptDir -ChildPath "tssend.ps1"
+$guiScriptPath = Join-Path -Path $scriptDir -ChildPath "tssend-gui.ps1"
+
+if (-not (Test-Path -LiteralPath $cliScriptPath)) {
+    throw "Required script missing: $cliScriptPath"
+}
+
+if (-not (Test-Path -LiteralPath $guiScriptPath)) {
+    throw "Required script missing: $guiScriptPath"
 }
 
 $docsDir = [Environment]::GetFolderPath("MyDocuments")
@@ -19,9 +26,13 @@ $block = @"
 $beginMarker
 function Invoke-TSSend {
     param([Parameter(ValueFromRemainingArguments = `$true)][string[]]`$Args)
-    & '$scriptPath' @Args
+    & '$cliScriptPath' @Args
 }
 Set-Alias -Name tssend -Value Invoke-TSSend -Option AllScope
+function Invoke-TSSendGui {
+    & '$guiScriptPath'
+}
+Set-Alias -Name tssend-gui -Value Invoke-TSSendGui -Option AllScope
 $endMarker
 "@
 
